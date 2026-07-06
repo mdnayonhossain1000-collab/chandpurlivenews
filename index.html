@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chandpur Live News - চাঁদপুরের খবর, সবার আগে</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700;900&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#0B3D1E;--g2:#145228;--g3:#1a6b35;
+  --r:#CC0000;--r2:#990000;
+  --w:#fff;--bg:#F2F2F2;--border:#E0E0E0;
+  --dark:#111;--body:#333;--gray:#888;--gold:#D4AF37;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--body);font-size:14px}
+
+/* TOPBAR */
+.topbar{background:var(--g);color:#8ab89a;font-size:.72rem;padding:5px 0}
+.topbar-inner{max-width:1200px;margin:0 auto;padding:0 15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.topbar a{color:#8ab89a;text-decoration:none;margin-left:12px}
+.topbar a:hover{color:var(--gold)}
+.ldot{display:inline-block;width:7px;height:7px;background:var(--r);border-radius:50%;margin-right:5px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* HEADER */
+header{background:var(--g);padding:10px 0;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo-wrap{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-badge{width:52px;height:52px;border-radius:50%;background:var(--g2);border:2px solid var(--r);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;color:#fff;letter-spacing:-1px}
+.logo-badge em{color:var(--r);font-style:normal}
+.logo-txt{line-height:1.1}
+.logo-name{font-size:.95rem;font-weight:900;color:#fff}
+.logo-name span{color:var(--r)}
+.logo-tag{font-size:.58rem;color:#8ab89a;letter-spacing:.8px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:#c0dac8;text-decoration:none;font-size:.77rem;font-weight:600;padding:5px 9px;border-radius:2px;white-space:nowrap;transition:background .15s}
+nav a:hover,nav a.active{background:var(--r);color:#fff}
+.btn-live{background:var(--r);color:#fff;font-size:.72rem;font-weight:700;padding:7px 13px;border:none;border-radius:2px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px}
+
+/* TICKER */
+.ticker{background:var(--r);display:flex;align-items:stretch;overflow:hidden}
+.ticker-lbl{background:var(--r2);color:#fff;font-size:.72rem;font-weight:700;padding:8px 14px;white-space:nowrap;display:flex;align-items:center;gap:6px;flex-shrink:0;border-right:2px solid rgba(255,255,255,.2)}
+.ticker-scroll{overflow:hidden;flex:1;height:34px}
+.ticker-track{display:flex;align-items:center;height:100%;white-space:nowrap;animation:ticker 50s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{color:#fff;font-size:.8rem;padding:0 32px;border-left:1px solid rgba(255,255,255,.2)}
+.ticker-item:first-child{border-left:none}
+@keyframes ticker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+/* CONTAINER */
+.wrap{max-width:1200px;margin:0 auto;padding:0 15px}
+
+/* SECTION HEADER */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 0;margin-bottom:8px;border-bottom:2px solid var(--g)}
+.sec-hdr-left{display:flex;align-items:center;gap:0}
+.sec-hdr-bar{width:4px;height:20px;background:var(--r);margin-right:8px}
+.sec-hdr-title{font-family:'Noto Serif Bengali',serif;font-size:.92rem;font-weight:800;color:var(--g)}
+.sec-hdr a.more{font-size:.7rem;color:var(--r);text-decoration:none;font-weight:600}
+.sec-hdr a.more:hover{text-decoration:underline}
+
+/* MAIN LAYOUT */
+.main-layout{display:grid;grid-template-columns:1fr 300px;gap:16px;padding:14px 0}
+
+/* HERO BLOCK */
+.hero-block{background:#fff;border-radius:2px;overflow:hidden}
+.hero-main-img{width:100%;height:310px;background:linear-gradient(160deg,var(--g) 0%,var(--g2) 50%,#4a0000 100%);display:flex;align-items:center;justify-content:center;position:relative;font-size:5rem;color:rgba(255,255,255,.08)}
+.hero-cat-badge{position:absolute;top:12px;left:12px;background:var(--r);color:#fff;font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:1px}
+.hero-body{padding:16px}
+.hero-title{font-family:'Noto Serif Bengali',serif;font-size:1.35rem;font-weight:800;color:var(--dark);line-height:1.4;margin-bottom:8px}
+.hero-title a{color:inherit;text-decoration:none}
+.hero-title a:hover{color:var(--r)}
+.hero-excerpt{font-size:.82rem;color:var(--body);line-height:1.7;margin-bottom:10px}
+.meta{font-size:.68rem;color:var(--gray);display:flex;gap:12px;flex-wrap:wrap}
+
+/* HERO SMALL LIST */
+.hero-list{margin-top:1px}
+.hero-list-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.hero-list-item:last-child{border-bottom:none}
+.hli-img{width:85px;height:60px;flex-shrink:0;background:linear-gradient(135deg,var(--g),var(--g2));border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:rgba(255,255,255,.15)}
+.hli-title{font-family:'Noto Serif Bengali',serif;font-size:.82rem;font-weight:700;color:var(--dark);line-height:1.4}
+.hli-title a{color:inherit;text-decoration:none}
+.hli-title a:hover{color:var(--r)}
+.hli-meta{font-size:.65rem;color:var(--gray);margin-top:4px}
+
+/* SIDEBAR */
+.sidebar{}
+.sidebar-widget{background:#fff;border-radius:2px;margin-bottom:14px;overflow:hidden}
+.sw-header{background:var(--g);color:#fff;padding:8px 14px;font-family:'Noto Serif Bengali',serif;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:7px}
+.sw-header span{width:3px;height:16px;background:var(--r);display:inline-block}
+.sw-item{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+.sw-item:last-child{border-bottom:none}
+.sw-item:hover .sw-title{color:var(--r)}
+.sw-img{width:70px;height:50px;flex-shrink:0;background:linear-gradient(135deg,var(--g),var(--g2));border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:rgba(255,255,255,.15)}
+.sw-title{font-family:'Noto Serif Bengali',serif;font-size:.78rem;font-weight:700;color:var(--dark);line-height:1.4}
+.sw-time{font-size:.62rem;color:var(--gray);margin-top:3px}
+.latest-tab{display:flex;border-bottom:2px solid var(--border)}
+.lt-btn{flex:1;padding:8px;font-size:.75rem;font-weight:700;color:var(--gray);background:none;border:none;cursor:pointer;text-align:center;border-bottom:2px solid transparent;margin-bottom:-2px}
+.lt-btn.active{color:var(--r);border-bottom-color:var(--r)}
+
+/* CATEGORY SECTIONS */
+.cat-sections{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.cat-box{background:#fff;border-radius:2px;overflow:hidden}
+.cat-box-main{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--border);cursor:pointer}
+.cat-box-main:hover .cbm-title{color:var(--r)}
+.cbm-img{width:110px;height:78px;flex-shrink:0;border-radius:2px;background:linear-gradient(135deg,var(--g),var(--g2));display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:rgba(255,255,255,.15)}
+.cbm-cat{font-size:.62rem;color:var(--r);font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.cbm-title{font-family:'Noto Serif Bengali',serif;font-size:.88rem;font-weight:700;color:var(--dark);line-height:1.4}
+.cbm-title a{color:inherit;text-decoration:none}
+.cbm-meta{font-size:.63rem;color:var(--gray);margin-top:4px}
+.cat-box-list{padding:4px 0}
+.cbl-item{padding:7px 12px;border-bottom:1px solid var(--border);font-family:'Noto Serif Bengali',serif;font-size:.78rem;font-weight:600;color:var(--dark);cursor:pointer;display:flex;align-items:flex-start;gap:7px}
+.cbl-item:last-child{border-bottom:none}
+.cbl-item:hover{color:var(--r)}
+.cbl-item::before{content:"›";color:var(--r);font-size:1rem;flex-shrink:0;margin-top:-1px}
+
+/* VIDEO SECTION */
+.video-sec{background:var(--g);padding:18px 0;margin:14px 0;border-top:3px solid var(--r);border-bottom:3px solid var(--r)}
+.video-sec .sec-hdr{border-bottom-color:rgba(255,255,255,.2)}
+.video-sec .sec-hdr-title{color:#fff}
+.video-sec .sec-hdr a.more{color:#8ab89a}
+.video-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:12px}
+.v-card{background:var(--g2);border-radius:2px;overflow:hidden;cursor:pointer;transition:transform .2s}
+.v-card:hover{transform:translateY(-2px)}
+.v-thumb{position:relative}
+.v-card:first-child .v-thumb{height:195px}
+.v-thumb-inner{height:145px;background:linear-gradient(135deg,var(--g) 0%,var(--g3) 100%);display:flex;align-items:center;justify-content:center}
+.v-thumb-inner.r{background:linear-gradient(135deg,#3d0b0b,#6b1a1a)}
+.v-thumb-inner.b{background:linear-gradient(135deg,#0b2a3d,#1a4a6b)}
+.v-card:first-child .v-thumb-inner{height:195px}
+.play-btn{width:44px;height:44px;background:rgba(204,0,0,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;transition:transform .2s}
+.v-card:hover .play-btn{transform:scale(1.12)}
+.v-dur{position:absolute;bottom:6px;right:8px;background:rgba(0,0,0,.75);color:#fff;font-size:.62rem;padding:2px 6px;border-radius:1px}
+.v-live-tag{position:absolute;top:8px;left:8px;background:var(--r);color:#fff;font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:1px}
+.v-body{padding:10px 12px}
+.v-title{font-family:'Noto Serif Bengali',serif;color:#fff;font-size:.82rem;font-weight:700;line-height:1.45;margin-bottom:6px}
+.v-card:first-child .v-title{font-size:.92rem}
+.v-meta{font-size:.63rem;color:#7ab88a;display:flex;gap:10px}
+
+/* FULL-WIDTH CAT SECTIONS */
+.fw-cat{background:#fff;border-radius:2px;margin-bottom:14px;overflow:hidden}
+.fw-cat-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0}
+.fw-item{padding:12px;border-right:1px solid var(--border);cursor:pointer}
+.fw-item:last-child{border-right:none}
+.fw-item:hover .fw-title{color:var(--r)}
+.fw-img{width:100%;height:110px;background:linear-gradient(135deg,var(--g),var(--g2));border-radius:2px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(255,255,255,.12)}
+.fw-img.r{background:linear-gradient(135deg,#3d0b0b,#6b1010)}
+.fw-img.b{background:linear-gradient(135deg,#0b1f3d,#1a3a6b)}
+.fw-img.o{background:linear-gradient(135deg,#3d2a00,#6b4a00)}
+.fw-cat-label{font-size:.62rem;color:var(--r);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.fw-title{font-family:'Noto Serif Bengali',serif;font-size:.82rem;font-weight:700;color:var(--dark);line-height:1.4}
+.fw-title a{color:inherit;text-decoration:none}
+.fw-meta{font-size:.62rem;color:var(--gray);margin-top:5px}
+.fw-list{border-top:1px solid var(--border);padding:8px 12px}
+.fw-list-item{font-family:'Noto Serif Bengali',serif;font-size:.77rem;color:var(--dark);padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:6px;cursor:pointer}
+.fw-list-item:last-child{border-bottom:none}
+.fw-list-item:hover{color:var(--r)}
+.fw-list-item::before{content:"›";color:var(--r);font-size:1rem}
+
+/* PHOTO SECTION */
+.photo-sec{background:#fff;border-radius:2px;margin-bottom:14px;overflow:hidden}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}
+.photo-item{cursor:pointer;border-radius:2px;overflow:hidden}
+.photo-item:hover .photo-cap{color:var(--r)}
+.photo-img{height:90px;background:linear-gradient(135deg,var(--g),var(--g2));display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(255,255,255,.12)}
+.photo-img.r{background:linear-gradient(135deg,#3d0b0b,#6b1010)}
+.photo-img.b{background:linear-gradient(135deg,#0b1f3d,#1a3a6b)}
+.photo-img.g{background:linear-gradient(135deg,#1a3d0b,#3a6b1a)}
+.photo-cap{font-size:.72rem;color:var(--dark);padding:5px 2px;line-height:1.4}
+
+/* FOOTER */
+footer{background:var(--g);color:#7ab88a;padding:28px 0 16px;margin-top:16px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;padding-bottom:20px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.f-logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.f-logo-badge{width:46px;height:46px;border-radius:50%;background:var(--g2);border:2px solid var(--r);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:900;color:#fff}
+.f-logo-badge em{color:var(--r);font-style:normal}
+.f-logo-name{font-size:.9rem;font-weight:900;color:#fff}
+.f-logo-name span{color:var(--r)}
+.f-brand p{font-size:.75rem;line-height:1.7;color:#7ab88a}
+.f-socials{display:flex;gap:8px;margin-top:12px}
+.f-soc{width:30px;height:30px;background:rgba(255,255,255,.07);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:.82rem;color:#7ab88a;text-decoration:none;transition:background .15s}
+.f-soc:hover{background:var(--r);color:#fff}
+.f-col h4{color:#fff;font-size:.8rem;font-weight:700;margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.1)}
+.f-col a{display:block;color:#7ab88a;text-decoration:none;font-size:.75rem;margin-bottom:7px;transition:color .15s}
+.f-col a:hover{color:var(--gold)}
+.footer-bottom{display:flex;justify-content:space-between;font-size:.68rem;color:#3a6a45;align-items:center;flex-wrap:wrap;gap:6px}
+.f-notice{font-size:.68rem;color:#3a6a45;text-align:center;margin-bottom:10px}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .main-layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .cat-sections{grid-template-columns:1fr}
+  .video-grid{grid-template-columns:1fr 1fr}
+  .fw-cat-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  nav{display:none}
+}
+@media(max-width:580px){
+  .video-grid{grid-template-columns:1fr}
+  .fw-cat-grid{grid-template-columns:1fr 1fr}
+  .photo-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-main-img{height:220px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><span class="ldot"></span>সরাসরি সম্প্রচার চলছে</span>
+    <span id="dt"></span>
+    <div><a href="#">চাঁদপুর</a><a href="#">বাংলাদেশ</a><a href="#">যোগাযোগ</a><a href="#">বিজ্ঞাপন</a></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-badge">CL<em>N</em></div>
+      <div class="logo-txt">
+        <div class="logo-name">CHANDPUR <span>LIVE</span> NEWS</div>
+        <div class="logo-tag">চাঁদপুরের খবর, সবার আগে · chandpurlivenews.com</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#" class="active">হোম</a>
+      <a href="#">সর্বশেষ</a>
+      <a href="#">রাজনীতি</a>
+      <a href="#">অপরাধ</a>
+      <a href="#">খেলাধুলা</a>
+      <a href="#">শিক্ষা</a>
+      <a href="#">জনগণের কথা</a>
+      <a href="#">ভিডিও</a>
+    </nav>
+    <button class="btn-live"><span class="ldot"></span>লাইভ</button>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-lbl"><span class="ldot"></span>ব্রেকিং নিউজ</div>
+  <div class="ticker-scroll">
+    <div class="ticker-track">
+      <span class="ticker-item">চাঁদপুরে নতুন সেতু নির্মাণে সরকারের ৫০০ কোটি টাকার বরাদ্দ ঘোষণা</span>
+      <span class="ticker-item">মেঘনা নদীতে অবৈধ বালু উত্তোলন বন্ধে প্রশাসনের কঠোর অভিযান শুরু</span>
+      <span class="ticker-item">চাঁদপুর জেলা ক্রিকেট দল বিভাগীয় টুর্নামেন্টে চ্যাম্পিয়ন হয়েছে</span>
+      <span class="ticker-item">চাঁদপুর সদর হাসপাতালে নতুন আইসিইউ ইউনিট আগামীকাল চালু হচ্ছে</span>
+      <span class="ticker-item">ইলিশ মৌসুম: চাঁদপুর ঘাটে আজ ১০ হাজার মণ ইলিশ আমদানি</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="wrap">
+  <div class="main-layout">
+
+    <!-- LEFT: HERO + LISTS -->
+    <div>
+      <!-- HERO -->
+      <div class="hero-block" style="margin-top:14px">
+        <div class="hero-main-img">
+          🏙️
+          <span class="hero-cat-badge">চাঁদপুর</span>
+        </div>
+        <div class="hero-body">
+          <h1 class="hero-title"><a href="#">চাঁদপুরে মেঘনা-ধনাগোদা সেচ প্রকল্পের আধুনিকায়নে ৮০০ কোটি টাকার প্রকল্প অনুমোদন পেল</a></h1>
+          <p class="hero-excerpt">পানিসম্পদ মন্ত্রণালয় চাঁদপুর জেলার কৃষি উন্নয়নে মেঘনা-ধনাগোদা সেচ প্রকল্পের ব্যাপক আধুনিকায়নের জন্য ৮০০ কোটি টাকার মেগা প্রকল্প অনুমোদন করেছে। এই প্রকল্পে ৬০ হাজার হেক্টর জমিতে সেচ সুবিধা নিশ্চিত করা হবে।</p>
+          <div class="meta"><span>🕐 ১ ঘণ্টা আগে</span><span>✍️ CLN নিউজ ডেস্ক</span><span>👁 ৮,৭৪০</span></div>
+        </div>
+        <div class="hero-list" style="padding:0 16px 12px">
+          <div class="hero-list-item">
+            <div class="hli-img">🐟</div>
+            <div><div class="hli-title"><a href="#">ইলিশ রপ্তানিতে নতুন রেকর্ড: চাঁদপুর থেকে ভারতে ৫০০ টন রপ্তানি হলো এই মৌসুমে</a></div><div class="hli-meta">অর্থনীতি · ২ ঘণ্টা আগে</div></div>
+          </div>
+          <div class="hero-list-item">
+            <div class="hli-img">🏛️</div>
+            <div><div class="hli-title"><a href="#">চাঁদপুর-৩ আসনে উপনির্বাচনের তারিখ ঘোষণা করল নির্বাচন কমিশন</a></div><div class="hli-meta">রাজনীতি · ৩ ঘণ্টা আগে</div></div>
+          </div>
+          <div class="hero-list-item">
+            <div class="hli-img">🌊</div>
+            <div><div class="hli-title"><a href="#">মেঘনার ভাঙনে চাঁদপুরের হাইমচরে ৫০টি পরিবার গৃহহারা</a></div><div class="hli-meta">সারাদেশ · ৪ ঘণ্টা আগে</div></div>
+          </div>
+          <div class="hero-list-item">
+            <div class="hli-img">🚨</div>
+            <div><div class="hli-title"><a href="#">চাঁদপুরে মাদক বিক্রির অভিযোগে র‍্যাব-১১ এর অভিযানে ৮ জন গ্রেফতার</a></div><div class="hli-meta">অপরাধ · ৫ ঘণ্টা আগে</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAT SECTIONS 2x2 GRID -->
+      <div class="cat-sections">
+
+        <!-- রাজনীতি -->
+        <div class="cat-box">
+          <div class="sec-hdr"><div class="sec-hdr-left"><div class="sec-hdr-bar"></div><span class="sec-hdr-title">রাজনীতি</span></div><a href="#" class="more">সব →</a></div>
+          <div class="cat-box-main">
+            <div class="cbm-img">🏛️</div>
+            <div><div class="cbm-cat">রাজনীতি</div><div class="cbm-title"><a href="#">চাঁদপুর পৌরসভা নির্বাচনে মনোনয়নপত্র জমার শেষ তারিখ আগামীকাল</a></div><div class="cbm-meta">২ ঘণ্টা আগে</div></div>
+          </div>
+          <div class="cat-box-list">
+            <div class="cbl-item">জেলা আওয়ামী লীগের নতুন কমিটি ঘোষণা হলো</div>
+            <div class="cbl-item">বিএনপির সমাবেশে হামলার অভিযোগ, মামলা দায়ের</div>
+            <div class="cbl-item">জাতীয় নির্বাচনে চাঁদপুরের প্রার্থী তালিকা প্রকাশ</div>
+            <div class="cbl-item">ইউপি চেয়ারম্যানের বিরুদ্ধে দুর্নীতির অভিযোগ</div>
+          </div>
+        </div>
+
+        <!-- অপরাধ -->
+        <div class="cat-box">
+          <div class="sec-hdr"><div class="sec-hdr-left"><div class="sec-hdr-bar"></div><span class="sec-hdr-title">অপরাধ</span></div><a href="#" class="more">সব →</a></div>
+          <div class="cat-box-main">
+            <div class="cbm-img" style="background:linear-gradient(135deg,#3d0b0b,#6b1010)">🚨</div>
+            <div><div class="cbm-cat">অপরাধ</div><div class="cbm-title"><a href="#">চাঁদপুরে কিশোর গ্যাংয়ের উৎপাতে অতিষ্ঠ এলাকাবাসী, পুলিশের বিশেষ অভিযান</a></div><div class="cbm-meta">৩ ঘণ্টা আগে</div></div>
+          </div>
+          <div class="cat-box-list">
+            <div class="cbl-item">মেঘনায় মাছ চুরির অভিযোগে জেলে গ্রেফতার</div>
+            <div class="cbl-item">চাঁদপুরে ডাকাতি: ৩ লাখ টাকা ও গহনা লুট</div>
+            <div class="cbl-item">সদর হাসপাতালে ওষুধ চুরির মামলায় কর্মচারী আটক</div>
+            <div class="cbl-item">অনলাইন প্রতারণা চক্রের ৫ সদস্য গ্রেফতার</div>
+          </div>
+        </div>
+
+        <!-- খেলাধুলা -->
+        <div class="cat-box">
+          <div class="sec-hdr"><div class="sec-hdr-left"><div class="sec-hdr-bar"></div><span class="sec-hdr-title">খেলাধুলা</span></div><a href="#" class="more">সব →</a></div>
+          <div class="cat-box-main">
+            <div class="cbm-img" style="background:linear-gradient(135deg,#0b1f3d,#1a3a6b)">⚽</div>
+            <div><div class="cbm-cat">খেলাধুলা</div><div class="cbm-title"><a href="#">চাঁদপুর জেলা ফুটবল দল বিভাগীয় চ্যাম্পিয়নশিপের ফাইনালে উঠেছে</a></div><div class="cbm-meta">৫ ঘণ্টা আগে</div></div>
+          </div>
+          <div class="cat-box-list">
+            <div class="cbl-item">জেলা ক্রিকেট লিগে শহীদ স্মৃতি ক্লাব চ্যাম্পিয়ন</div>
+            <div class="cbl-item">চাঁদপুরের মেধাবী সাঁতারু জাতীয় দলে সুযোগ পেল</div>
+            <div class="cbl-item">নতুন স্টেডিয়াম নির্মাণে ৫০ কোটি টাকার বরাদ্দ</div>
+            <div class="cbl-item">হাইমচরে ব্যাডমিন্টন টুর্নামেন্ট শুরু কাল</div>
+          </div>
+        </div>
+
+        <!-- শিক্ষা -->
+        <div class="cat-box">
+          <div class="sec-hdr"><div class="sec-hdr-left"><div class="sec-hdr-bar"></div><span class="sec-hdr-title">শিক্ষা</span></div><a href="#" class="more">সব →</a></div>
+          <div class="cat-box-main">
+            <div class="cbm-img" style="background:linear-gradient(135deg,#1a3d0b,#3a6b1a)">🎓</div>
+            <div><div class="cbm-cat">শিক্ষা</div><div class="cbm-title"><a href="#">চাঁদপুরের শিক্ষার্থীরা এসএসসিতে অভূতপূর্ব ফলাফল করেছে, পাশের হার ৯৮%</a></div><div class="cbm-meta">৬ ঘণ্টা আগে</div></div>
+          </div>
+          <div class="cat-box-list">
+            <div class="cbl-item">চাঁদপুর সরকারি কলেজে ভর্তি শুরু আগামী সপ্তাহে</div>
+            <div class="cbl-item">প্রাথমিক বিদ্যালয়ে নতুন শিক্ষক নিয়োগের বিজ্ঞপ্তি</div>
+            <div class="cbl-item">বিজ্ঞান অলিম্পিয়াডে চাঁদপুরের ৩ শিক্ষার্থী পুরস্কার পেল</div>
+            <div class="cbl-item">মেধাবৃত্তি পরীক্ষার ফলাফল প্রকাশিত হলো আজ</div>
+          </div>
+        </div>
+
+      </div><!-- end cat-sections -->
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" style="margin-top:14px">
+
+      <!-- সর্বশেষ / পঠিত -->
+      <div class="sidebar-widget">
+        <div class="latest-tab">
+          <button class="lt-btn active">সর্বশেষ</button>
+          <button class="lt-btn">সর্বাধিক পঠিত</button>
+        </div>
+        <div class="sw-item"><div class="sw-img">🏙️</div><div><div class="sw-title">মেঘনা-ধনাগোদা প্রকল্পে ৮০০ কোটি টাকা বরাদ্দ</div><div class="sw-time">১ ঘণ্টা আগে</div></div></div>
+        <div class="sw-item"><div class="sw-img">🐟</div><div><div class="sw-title">ইলিশ রপ্তানিতে নতুন রেকর্ড</div><div class="sw-time">২ ঘণ্টা আগে</div></div></div>
+        <div class="sw-item"><div class="sw-img">🏛️</div><div><div class="sw-title">উপনির্বাচনের তারিখ ঘোষণা</div><div class="sw-time">৩ ঘণ্টা আগে</div></div></div>
+        <div class="sw-item"><div class="sw-img">🌊</div><div><div class="sw-title">মেঘনার ভাঙনে ৫০ পরিবার গৃহহারা</div><div class="sw-time">৪ ঘণ্টা আগে</div></div></div>
+        <div class="sw-item"><div class="sw-img">🚨</div><div><div class="sw-title">মাদক বিক্রিতে ৮ জন গ্রেফতার</div><div class="sw-time">৫ ঘণ্টা আগে</div></div></div>
+        <div class="sw-item"><div class="sw-img">⚽</div><div><div class="sw-title">ফুটবল দল বিভাগীয় ফাইনালে</div><div class="sw-time">৫ ঘণ্টা আগে</div></div></div>
+      </div>
+
+      <!-- জনগণের কথা -->
+      <div class="sidebar-widget">
+        <div class="sw-header"><span></span>জনগণের কথা</div>
+        <div class="sw-item"><div class="sw-img">👥</div><div><div class="sw-title">চাঁদপুরের রাস্তার বেহাল দশা নিয়ে ক্ষুব্ধ এলাকাবাসী</div><div class="sw-time">৩ ঘণ্টা আগে</div></div></div>
+        <div class="sw-item"><div class="sw-img">💧</div><div><div class="sw-title">পানির সংকটে ভুগছে শহরের পূর্ব অংশের বাসিন্দারা</div><div class="sw-time">৬ ঘণ্টা আগে</div></div></div>
+        <div class="sw-item"><div class="sw-img">🏫</div><div><div class="sw-title">বিদ্যালয়ের সংস্কার দাবিতে অভিভাবকদের মানববন্ধন</div><div class="sw-time">৮ ঘণ্টা আগে</div></div></div>
+      </div>
+
+      <!-- সামাজিক যোগাযোগ -->
+      <div class="sidebar-widget">
+        <div class="sw-header"><span></span>আমাদের অনুসরণ করুন</div>
+        <div style="padding:14px;display:flex;gap:10px;justify-content:center">
+          <a href="https://facebook.com/ChandpurLiveNews" style="display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--g);font-size:.7rem;gap:4px"><div style="width:44px;height:44px;background:#1877f2;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff">f</div>Facebook</a>
+          <a href="https://youtube.com/@ChandpurLiveNews" style="display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--g);font-size:.7rem;gap:4px"><div style="width:44px;height:44px;background:#ff0000;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff">▶</div>YouTube</div></a>
+          <a href="#" style="display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--g);font-size:.7rem;gap:4px"><div style="width:44px;height:44px;background:var(--g);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff">🌐</div>Website</div></a>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end main-layout -->
+</div><!-- end wrap -->
+
+<!-- VIDEO SECTION -->
+<div class="video-sec">
+  <div class="wrap">
+    <div class="sec-hdr"><div class="sec-hdr-left"><div class="sec-hdr-bar"></div><span class="sec-hdr-title">ভিডিও সংবাদ</span></div><a href="#" class="more" style="color:#8ab89a">সব ভিডিও →</a></div>
+    <div class="video-grid">
+      <div class="v-card">
+        <div class="v-thumb"><div class="v-thumb-inner">  <div class="play-btn">▶</div></div><span class="v-live-tag">🔴 LIVE</span><span class="v-dur">সরাসরি</span></div>
+        <div class="v-body"><div class="v-title">চাঁদপুর জেলা প্রশাসকের সংবাদ সম্মেলন: বন্যা প্রস্তুতি ও ত্রাণ পরিকল্পনা নিয়ে বিস্তারিত আলোচনা</div><div class="v-meta"><span>👁 ১২,৩০০</span><span>🕐 এইমাত্র</span></div></div>
+      </div>
+      <div class="v-card">
+        <div class="v-thumb"><div class="v-thumb-inner r"><div class="play-btn">▶</div></div><span class="v-dur">০৬:৪৫</span></div>
+        <div class="v-body"><div class="v-title">মেঘনা নদীতে ভাঙন: বিপন্ন শতাধিক পরিবার</div><div class="v-meta"><span>👁 ৯,৫৮০</span><span>🕐 ৪ ঘণ্টা আগে</span></div></div>
+      </div>
+      <div class="v-card">
+        <div class="v-thumb"><div class="v-thumb-inner b"><div class="play-btn">▶</div></div><span class="v-dur">০৯:২০</span></div>
+        <div class="v-body"><div class="v-title">চাঁদপুরের ইলিশ উৎসব: জেলেদের সাথে একদিন</div><div class="v-meta"><span>👁 ১৫,২৪০</span><span>🕐 ৬ ঘণ্টা আগে</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL WIDTH SECTIONS -->
+<div class="wrap">
+
+  <!-- জাতীয় -->
+  <div class="fw-cat">
+    <div class="sec-hdr" style="margin:0;padding:8px 12px 0"><div class="sec-hdr-left"><div class="sec-hdr-bar"></div><span class="sec-hdr-title">সারাদেশ</span></div><a href="#" class="more">সব →</a></div>
+    <div class="fw-cat-grid">
+      <div class="fw-item"><div class="fw-img">🌊</div><div class="fw-cat-label">সারাদেশ</div><div class="fw-title"><a href="#">বন্যায় ফেনীতে ৩০ হাজার মানুষ পানিবন্দি, ত্রাণ বিতরণ চলছে</a></div><div class="fw-meta">২ ঘণ্টা আগে</div></div>
+      <div class="fw-item"><div class="fw-img r">🚌</div><div class="fw-cat-label">সারাদেশ</div><div class="fw-title"><a href="#">ময়মনসিংহে বাস-ট্রাক সংঘর্ষে ৫ জন নিহত, আহত ১২</a></div><div class="fw-meta">৩ ঘণ্টা আগে</div></div>
+      <div class="fw-item"><div class="fw-img b">🏗️</div><div class="fw-cat-label">সারাদেশ</div><div class="fw-title"><a href="#">সিলেটে নতুন হাইওয়ে নির্মাণ কাজ শুরু, ব্যয় ৩০০ কোটি</a></div><div class="fw-meta">৪ ঘণ্টা আগে</div></div>
+      <div class="fw-item"><div class="fw-img o">🌾</div><div class="fw-cat-label">সারাদেশ</div><div class="fw-title"><a href="#">বরিশালে ধানের বাম্পার ফলন, কৃষকের মুখে হাসি ফুটেছে</a></div><div class="fw-meta">৫ ঘণ্টা আগে</div></div>
+    </div>
+    <div class="fw-list">
+      <div class="fw-list-item">রাজশাহীতে সাইবার ক্রাইম সেলের অভিযানে ১০ প্রতারক গ্রেফতার</div>
+      <div class="fw-list-item">খুলনায় জলোচ্ছ্বাসে বেড়িবাঁধ ক্ষতিগ্রস্ত, লক্ষাধিক মানুষ বিপদে</div>
+      <div class="fw-list-item">রংপুরে তামাক চাষ ছেড়ে সবজি চাষে ঝুঁকছেন কৃষকরা</div>
+    </div>
+  </div>
+
+  <!-- ফটো গ্যালারি -->
+  <div class="photo-sec">
+    <div class="sec-hdr" style="margin:0;padding:8px 12px 0"><div class="sec-hdr-left"><div class="sec-hdr-bar"></div><span class="sec-hdr-title">ছবির খবর</span></div><a href="#" class="more">সব ছবি →</a></div>
+    <div class="photo-grid">
+      <div class="photo-item"><div class="photo-img">🌊</div><div class="photo-cap">মেঘনা নদীতে ভাঙন দেখতে ভিড় করেছেন এলাকাবাসী</div></div>
+      <div class="photo-item"><div class="photo-img r">🐟</div><div class="photo-cap">চাঁদপুর ঘাটে ইলিশ মাছের বিশাল সংগ্রহ</div></div>
+      <div class="photo-item"><div class="photo-img b">🏛️</div><div class="photo-cap">চাঁদপুর পৌরসভার নির্বাচনী প্রচারণায় জনসমাগম</div></div>
+      <div class="photo-item"><div class="photo-img g">🌾</div><div class="photo-cap">হাইমচরে বোরো ধান কাটার উৎসব শুরু হয়েছে</div></div>
+    </div>
+  </div>
+
+</div><!-- end wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <div class="f-logo">
+          <div class="f-logo-badge">CL<em>N</em></div>
+          <div class="f-logo-name">CHANDPUR <span>LIVE</span> NEWS</div>
+        </div>
+        <p>চাঁদপুরের সবচেয়ে বিশ্বস্ত সংবাদ মাধ্যম। সত্যের পথে, জনগণের সাথে — এই অঙ্গীকার নিয়ে আমরা প্রতিদিন কাজ করে যাচ্ছি।</p>
+        <div class="f-socials">
+          <a href="https://facebook.com/ChandpurLiveNews" class="f-soc">f</a>
+          <a href="https://youtube.com/@ChandpurLiveNews" class="f-soc">▶</a>
+          <a href="#" class="f-soc">🌐</a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>বিভাগ</h4>
+        <a href="#">সর্বশেষ খবর</a><a href="#">রাজনীতি</a><a href="#">অপরাধ</a><a href="#">খেলাধুলা</a><a href="#">শিক্ষা</a><a href="#">জনগণের কথা</a>
+      </div>
+      <div class="f-col">
+        <h4>মিডিয়া</h4>
+        <a href="#">ভিডিও সংবাদ</a><a href="#">ফটো গ্যালারি</a><a href="#">লাইভ টিভি</a><a href="#">পডকাস্ট</a><a href="#">আর্কাইভ</a>
+      </div>
+      <div class="f-col">
+        <h4>যোগাযোগ</h4>
+        <a href="#">আমাদের সম্পর্কে</a><a href="#">সম্পাদকীয় নীতি</a><a href="#">বিজ্ঞাপন</a><a href="#">গোপনীয়তা নীতি</a><a href="#">যোগাযোগ করুন</a>
+      </div>
+    </div>
+    <p class="f-notice">এই ওয়েবসাইটের কোনো লেখা বা ছবি অনুমতি ছাড়া নকল করা বা অন্য কোথাও প্রকাশ করা সম্পূর্ণ বেআইনি।</p>
+    <div class="footer-bottom">
+      <span>© ২০২৬ Chandpur Live News কর্তৃক সর্বস্বত্ব সংরক্ষিত</span>
+      <span>সত্যের পথে, জনগণের সাথে</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function updateClock(){
+  const now=new Date();
+  const days=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+  const months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  const bn=n=>n.toString().replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+  document.getElementById('dt').textContent=days[now.getDay()]+', '+bn(now.getDate())+' '+months[now.getMonth()]+' '+bn(now.getFullYear())+' | '+bn(now.getHours()).padStart(2,'০')+':'+bn(now.getMinutes()).padStart(2,'০');
+}
+updateClock();setInterval(updateClock,30000);
+
+// Nav active
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')});
+});
+
+// Tab switching
+document.querySelectorAll('.lt-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{document.querySelectorAll('.lt-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')});
+});
+</script>
+</body>
+</html>
